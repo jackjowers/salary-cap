@@ -27,7 +27,7 @@ describe("preset boards", () => {
 });
 
 describe("free select", () => {
-  const s = DEFAULT_SETTINGS;
+  const s: Settings = { ...DEFAULT_SETTINGS, rule: "free" };
 
   it("adds and removes a pick", () => {
     const added = build(s, at("pg", 5));

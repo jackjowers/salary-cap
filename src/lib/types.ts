@@ -33,7 +33,7 @@ export const TEAM_SIZE = 5;
 
 export const DEFAULT_SETTINGS: Settings = {
   budget: 15,
-  rule: "free",
+  rule: "onePerColumn",
   players: 1,
   autoGrade: false,
 };

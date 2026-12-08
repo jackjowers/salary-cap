@@ -1030,3 +1030,253 @@ input:focus-visible {
     margin-right: auto;
   }
 }
+
+/* Team panel title and slot names only show in the desktop side panel. */
+.team-title,
+.slot-name {
+  display: none;
+}
+
+/* Desktop: the whole game fits one window. Team panel on the right, tiles sized to the window height. */
+@media (min-width: 900px) and (min-height: 520px) {
+  :root {
+    --panel-w: 280px;
+    --price-col: clamp(44px, 7vh, 72px);
+    --g: clamp(6px, 1.1vh, 12px);
+    --colhead-h: 34px;
+    --name-h: 22px;
+  }
+
+  .page {
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--panel-w);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "head team" "board team";
+  }
+
+  .masthead {
+    grid-area: head;
+    max-width: none;
+    width: 100%;
+    padding: 12px 24px 4px;
+  }
+
+  .headline {
+    font-size: clamp(28px, 6vh, 60px);
+    margin: 8px 0 4px;
+  }
+
+  .turn-tag {
+    display: inline-block;
+    font-size: 0.4em;
+    vertical-align: middle;
+    margin: 0 12px 0 0;
+  }
+
+  .edition {
+    margin: 0;
+  }
+
+  .edition span {
+    font-size: clamp(14px, 2.4vh, 20px);
+  }
+
+  .board-wrap {
+    grid-area: board;
+    max-width: none;
+    width: 100%;
+    min-height: 0;
+    padding: 8px 24px 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .board-fit {
+    flex: 1;
+    min-height: 0;
+    container-type: size;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .board {
+    --tile-size: min(
+      calc((100cqw - var(--price-col) - var(--cols) * var(--g)) / var(--cols)),
+      calc((100cqh - var(--colhead-h) - var(--rows) * var(--g)) / var(--rows) - var(--name-h))
+    );
+    --col-w: min(
+      calc((100cqw - var(--price-col) - var(--cols) * var(--g)) / var(--cols)),
+      calc(var(--tile-size) * 1.7)
+    );
+    gap: var(--g);
+    width: calc(var(--price-col) + var(--cols) * (var(--col-w) + var(--g)));
+  }
+
+  .board .tile {
+    width: var(--tile-size);
+    margin: 0 auto;
+  }
+
+  .text-board {
+    --name-h: 0px;
+  }
+
+  .col-head {
+    font-size: clamp(14px, 2.4vh, 22px);
+    line-height: var(--colhead-h);
+    height: var(--colhead-h);
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .price-label {
+    font-size: min(var(--price-col), calc(var(--tile-size) * 0.5));
+  }
+
+  .cell {
+    gap: 2px;
+  }
+
+  .cell-name {
+    font-size: 12px;
+    height: calc(var(--name-h) - 2px);
+    line-height: calc(var(--name-h) - 2px);
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .tile-text {
+    font-size: calc(var(--tile-size) * 0.14);
+  }
+
+  .board-foot {
+    margin: 4px 0 0;
+    flex: none;
+  }
+
+  /* Team panel */
+  .teambar {
+    grid-area: team;
+    position: static;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .teambar-inner {
+    max-width: none;
+    min-height: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .team-title {
+    display: block;
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 24px;
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .slots {
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .slot {
+    width: 100%;
+    aspect-ratio: auto;
+    height: clamp(44px, 8vh, 64px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    padding: 0 10px 0 0;
+  }
+
+  .slot .tile-img,
+  .slot .tile-fallback {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1;
+    flex: none;
+  }
+
+  .slot-name {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .slot:not(.filled) .slot-name {
+    padding-left: 14px;
+    font-weight: 600;
+    opacity: 0.45;
+  }
+
+  .slot-price {
+    position: static;
+    order: 3;
+    font-size: 18px;
+    padding: 2px 6px;
+  }
+
+  .teambar-meta,
+  .teambar-meta.complete {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .teambar-meta .money {
+    width: 100%;
+    margin: 0;
+  }
+
+  .teambar-meta .teambar-status,
+  .teambar-meta.complete .teambar-status {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .teambar-meta .btn {
+    flex: 1;
+  }
+
+  .wide-only {
+    display: inline;
+  }
+
+  .narrow-only {
+    display: none;
+  }
+
+  .toast {
+    bottom: 24px;
+    left: calc(50% - var(--panel-w) / 2);
+  }
+
+  .bubble {
+    white-space: nowrap;
+  }
+}
