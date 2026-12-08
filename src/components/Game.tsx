@@ -245,9 +245,16 @@ export default function Game() {
       </header>
 
       <main className="board-wrap">
+        <div className="board-fit">
         <div
           className={`board ${board.source === "generated" ? "text-board" : ""}`}
-          style={{ gridTemplateColumns: `var(--price-col) repeat(${board.columns.length}, minmax(0, 1fr))` }}
+          style={
+            {
+              gridTemplateColumns: `var(--price-col) repeat(${board.columns.length}, minmax(0, 1fr))`,
+              "--cols": board.columns.length,
+              "--rows": tiers.length,
+            } as React.CSSProperties
+          }
         >
           <div className="corner" />
           {board.columns.map((c) => (
@@ -267,6 +274,7 @@ export default function Game() {
             />
           ))}
         </div>
+        </div>
         {board.source === "preset" && (
           <p className="board-foot">
             <button className="link-btn" onClick={() => setCreditsOpen(true)}>
@@ -278,15 +286,19 @@ export default function Game() {
 
       <footer className="teambar" aria-live="polite">
         <div className="teambar-inner">
+          <h2 className="team-title">Your {board.noun}</h2>
           <div className="slots">
             {Array.from({ length: TEAM_SIZE }, (_, i) => picks[i]).map((p, i) =>
               p ? (
                 <button key={p.id} className="slot filled" onClick={() => onTap(p)} aria-label={`Remove ${p.name}`}>
                   <ItemImage name={p.name} src={p.image} />
                   <span className="slot-price">${p.price}</span>
+                  <span className="slot-name">{p.name}</span>
                 </button>
               ) : (
-                <span key={`empty-${i}`} className="slot" aria-hidden="true" />
+                <span key={`empty-${i}`} className="slot" aria-hidden="true">
+                  <span className="slot-name">Pick {i + 1}</span>
+                </span>
               ),
             )}
           </div>
