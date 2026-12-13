@@ -83,6 +83,17 @@ input:focus-visible {
   color: var(--paper);
 }
 
+.chip.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .icon-btn {
   border: none;
   background: transparent;

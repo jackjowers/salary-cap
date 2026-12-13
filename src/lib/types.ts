@@ -18,6 +18,8 @@ export type Board = {
   source: "preset" | "generated";
   columns: Column[];
   items: Item[];
+  /** Preset boards only: every item that can appear. `items` is the current draw from it. */
+  pool?: Item[];
 };
 
 export type PickRule = "free" | "onePerColumn";
