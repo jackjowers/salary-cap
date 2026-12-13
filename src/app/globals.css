@@ -73,8 +73,7 @@ input:focus-visible {
   padding: 6px 14px;
   font-weight: 700;
   font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   cursor: pointer;
 }
 
@@ -117,9 +116,8 @@ input:focus-visible {
 .edition span {
   display: inline-block;
   font-family: var(--display);
-  text-transform: uppercase;
   font-size: clamp(14px, 2.6vw, 22px);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   padding: 2px 12px;
   background: var(--accent);
   color: var(--accent-ink);
@@ -375,8 +373,7 @@ input:focus-visible {
 
 .money-label {
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   opacity: 0.7;
 }
 
@@ -453,7 +450,6 @@ input:focus-visible {
 .modal h2 {
   font-family: var(--display);
   font-weight: 400;
-  text-transform: uppercase;
   font-size: 26px;
   margin: 0;
 }
@@ -491,8 +487,7 @@ input:focus-visible {
 .field-label {
   font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--ink-2);
   padding: 0;
 }
@@ -578,7 +573,6 @@ input:focus-visible {
   color: var(--paper);
   font-size: clamp(10px, 2.4vw, 20px);
   line-height: 1.1;
-  text-transform: uppercase;
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -651,7 +645,6 @@ input:focus-visible {
 .grade-headline {
   font-family: var(--display);
   font-size: 22px;
-  text-transform: uppercase;
   line-height: 1.15;
   margin: 0;
 }
@@ -670,8 +663,7 @@ input:focus-visible {
 
 .grade-facts dt {
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--ink-2);
 }
 
@@ -810,7 +802,6 @@ input:focus-visible {
   justify-content: space-between;
   align-items: baseline;
   font-family: var(--display);
-  text-transform: uppercase;
   font-size: 18px;
   margin-bottom: 6px;
 }
@@ -922,7 +913,6 @@ input:focus-visible {
 
 .saved-title {
   font-family: var(--display);
-  text-transform: uppercase;
   font-size: 16px;
 }
 
@@ -1182,7 +1172,6 @@ input:focus-visible {
     display: block;
     font-family: var(--display);
     font-weight: 400;
-    text-transform: uppercase;
     font-size: 24px;
     margin: 0;
     letter-spacing: 0.02em;
