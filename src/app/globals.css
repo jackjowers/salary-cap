@@ -9,10 +9,34 @@
   --accent-ink: #ffffff;
   --good: #1f8a4c;
   --line: #d4d0c6;
+  --panel: #111111;
+  --on-panel: #f3f1ec;
+  --on-tile: #f3f1ec;
+  --field: #ffffff;
+  --surface: #f3f1ec;
+  --scrim: rgba(17, 17, 17, 0.55);
+  color-scheme: light;
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --price-col: clamp(36px, 9vw, 84px);
   --teambar-h: 92px;
+}
+
+:root[data-theme="dark"] {
+  --paper: #121212;
+  --paper-2: #222120;
+  --ink: #f1efe9;
+  --ink-2: #aaa69d;
+  --tile: #262626;
+  --accent: #ec3337;
+  --good: #3fbf74;
+  --line: #3a3833;
+  --panel: #1d1d1c;
+  --on-panel: #f1efe9;
+  --field: #161616;
+  --surface: #1e1e1d;
+  --scrim: rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
 }
 
 * {
@@ -96,6 +120,14 @@ input:focus-visible {
 
 .icon-btn:hover {
   background: var(--paper-2);
+}
+
+.theme-toggle svg {
+  transition: transform 200ms ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-15deg);
 }
 
 .headline {
@@ -195,7 +227,7 @@ input:focus-visible {
   display: grid;
   place-items: center;
   font-family: var(--display);
-  color: #f3f1ec;
+  color: var(--on-tile);
   font-size: clamp(16px, 4.5vw, 40px);
   letter-spacing: 0.04em;
 }
@@ -294,8 +326,8 @@ input:focus-visible {
   right: 0;
   bottom: 0;
   z-index: 20;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--panel);
+  color: var(--on-panel);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -328,7 +360,7 @@ input:focus-visible {
 }
 
 .slot.filled {
-  border: 2px solid var(--paper);
+  border: 2px solid var(--on-panel);
   cursor: pointer;
   background: var(--tile);
 }
@@ -428,7 +460,7 @@ input:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(17, 17, 17, 0.55);
+  background: var(--scrim);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -438,7 +470,7 @@ input:focus-visible {
   width: min(440px, 100%);
   max-height: calc(100dvh - 32px);
   overflow: auto;
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink);
   border-radius: 10px;
   padding: 20px;
@@ -570,7 +602,7 @@ input:focus-visible {
 
 .tile-text {
   font-family: var(--display);
-  color: var(--paper);
+  color: var(--on-tile);
   font-size: clamp(10px, 2.4vw, 20px);
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -591,7 +623,7 @@ input:focus-visible {
   padding: 10px 12px;
   border: 2px solid var(--ink);
   border-radius: 6px;
-  background: #fff;
+  background: var(--field);
   color: var(--ink);
   width: 100%;
 }
@@ -768,7 +800,7 @@ input:focus-visible {
 }
 
 .handoff {
-  background: var(--ink);
+  background: var(--panel);
 }
 
 .judge-modal {
