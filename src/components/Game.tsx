@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import { PRESET_BOARDS, itemsAt, shuffleBoard, tiersOf } from "@/lib/boards";
 import { isComplete, spent, togglePick } from "@/lib/rules";
 import { DEFAULT_SETTINGS, TEAM_SIZE, type Board, type Item, type Settings } from "@/lib/types";
@@ -250,6 +251,7 @@ export default function Game() {
           <button className="chip" onClick={() => setMyTeamsOpen(true)}>
             My teams{saved.length ? ` (${saved.length})` : ""}
           </button>
+          <ThemeToggle />
           <button className="icon-btn gear" onClick={() => setSettingsOpen(true)} aria-label="Settings">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path
