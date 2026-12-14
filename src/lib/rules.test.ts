@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRESET_BOARDS, itemsAt } from "./boards";
+import { PRESET_BOARDS, itemsAt, shuffleBoard } from "./boards";
 import { boardProblem, cheapestPossibleTeam, isComplete, togglePick } from "./rules";
 import { DEFAULT_SETTINGS, type Item, type Settings } from "./types";
 
@@ -23,6 +23,33 @@ describe("preset boards", () => {
     expect(b.items).toHaveLength(25);
     expect(new Set(b.items.map((i) => i.id)).size).toBe(25);
     for (const c of b.columns) for (const p of [1, 2, 3, 4, 5]) expect(itemsAt(b, c.id, p)).toHaveLength(1);
+  });
+
+  it.each(PRESET_BOARDS.map((b) => [b.id, b] as const))("%s has 2 unique options in every square", (_, b) => {
+    const pool = b.pool!;
+    expect(new Set(pool.map((i) => i.id)).size).toBe(50);
+    expect(new Set(pool.map((i) => i.name)).size).toBe(50);
+    for (const c of b.columns)
+      for (const p of [1, 2, 3, 4, 5]) expect(pool.filter((i) => i.column === c.id && i.price === p)).toHaveLength(2);
+  });
+});
+
+describe("shuffle", () => {
+  it("keeps a full grid drawn from the pool", () => {
+    const s = shuffleBoard(nba);
+    expect(s.items).toHaveLength(25);
+    for (const c of nba.columns) for (const p of [1, 2, 3, 4, 5]) expect(itemsAt(s, c.id, p)).toHaveLength(1);
+    expect(s.items.every((i) => nba.pool!.includes(i))).toBe(true);
+  });
+
+  it("always changes at least one square, even with an unlucky draw", () => {
+    const s = shuffleBoard(nba, () => 0);
+    expect(s.items.some((i) => !nba.items.includes(i))).toBe(true);
+  });
+
+  it("leaves boards without a pool alone", () => {
+    const generated = { ...nba, pool: undefined };
+    expect(shuffleBoard(generated)).toBe(generated);
   });
 });
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import { PRESET_BOARDS, itemsAt, tiersOf } from "@/lib/boards";
+import { PRESET_BOARDS, itemsAt, shuffleBoard, tiersOf } from "@/lib/boards";
 import { isComplete, spent, togglePick } from "@/lib/rules";
 import { DEFAULT_SETTINGS, TEAM_SIZE, type Board, type Item, type Settings } from "@/lib/types";
 import { gradeTeam, judgeTeams } from "@/lib/api-client";
@@ -188,6 +188,12 @@ export default function Game() {
     else setBoard(b);
   };
 
+  const shuffle = () => {
+    const next = shuffleBoard(board);
+    if (picks.length) setPendingBoard(next);
+    else setBoard(next);
+  };
+
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
   const blockedReason = (item: Item): string | null => {
@@ -222,6 +228,26 @@ export default function Game() {
             </button>
           </div>
           <div className="masthead-actions">
+          {board.pool && (
+            <button
+              className="chip shuffle"
+              onClick={shuffle}
+              disabled={turn === 2}
+              title={turn === 2 ? "Player 2 drafts from the same board as Player 1" : "Draw a new lineup for this board"}
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"
+                />
+              </svg>
+              Shuffle
+            </button>
+          )}
           <button className="chip" onClick={() => setMyTeamsOpen(true)}>
             My teams{saved.length ? ` (${saved.length})` : ""}
           </button>
@@ -430,7 +456,7 @@ export default function Game() {
       {pendingBoard && (
         <div className="modal-backdrop" onClick={() => setPendingBoard(null)}>
           <div className="modal small" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            <h2>Switch to {pendingBoard.title}?</h2>
+            <h2>{pendingBoard.id === board.id ? "Shuffle the board?" : `Switch to ${pendingBoard.title}?`}</h2>
             <p>Your current picks will be cleared.</p>
             <div className="modal-actions">
               <button className="btn ghost" onClick={() => setPendingBoard(null)}>
@@ -444,7 +470,7 @@ export default function Game() {
                   setPendingBoard(null);
                 }}
               >
-                Switch board
+                {pendingBoard.id === board.id ? "Shuffle" : "Switch board"}
               </button>
             </div>
           </div>
